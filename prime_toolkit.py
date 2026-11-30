@@ -19,14 +19,16 @@ def is_prime(num):
 
 def twin_prime(start, end):
     twin=[]
-    for i in range(start, end+1):
-        if is_prime(i) and is_prime(i+2) and i+2<=end: #Finding twin-prime pairs between two numbers.
+    step = 1 if start<=end else -1
+    for i in range(start, end+step, step):
+        if is_prime(i) and is_prime(i+2) and i+2<=max(start, end): #Finding twin-prime pairs between two numbers.
             twin.append([i, i+2])
     return twin
 
 def prime_range(start, end):
     prime=[]
-    for i in range(start, end+1):
+    step = 1 if start<=end else -1
+    for i in range(start, end+step, step):
         if is_prime(i): #Reusing is_prime() function to find prime numbers in between two numbers.
             prime.append(i)
     return prime
